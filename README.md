@@ -432,6 +432,11 @@ token). Leave `CLAUDE_LOCAL_LLM` unset/`false` to keep Claude Code on the hosted
 
 ## Changelog
 
+### 2026-12-28
+
+- **Smaller image, same box (3.02 GB → 2.47 GB).** The pi install and the two extension installs clean npm's download cache in the same build step; after its build, pi-searxng keeps only its runtime dependencies, dropping TypeScript and a second copy of pi it pulled in as a peer dependency. Nothing the box does changes.
+- **Smaller build context.** A `.dockerignore` keeps the git history and local `.env` files out of what is sent to the image build. The image itself is unchanged.
+
 ### 2026-10-29
 
 - **Added WSL containers support for Windows (`yolobox-wslc.ps1`).** Runs YoloBox on the built-in `wslc` runtime without Docker Desktop, using the same `Dockerfile`, build args and env vars, configured via `.env.wsl` (template: `.env.wsl.example`). Defaults to SSH `33333` and app port `4444` so it can run alongside a Docker box, rewrites `host.docker.internal` to `host.wslc.internal`, and on first run creates `.wslconfig` with mirrored networking so SSH works from WSL distros. See [Using WSL Containers on Windows](#using-wsl-containers-on-windows-wslc).

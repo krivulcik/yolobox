@@ -82,6 +82,7 @@ RUN set -eux; \
 RUN if [ "${INSTALL_PI}" = "true" ]; then \
         set -eux; \
         npm install -g @earendil-works/pi-coding-agent; \
+        npm cache clean --force; \
     else \
         echo "Skipping pi-coding-agent install (INSTALL_PI=${INSTALL_PI})"; \
     fi
@@ -119,6 +120,7 @@ RUN if [ "${INSTALL_PI}" = "true" ]; then \
         set -eux; \
         cd /home/${USERNAME}/.pi/agent/extensions/anthropic-no-timeout; \
         npm install --omit=dev; \
+        npm cache clean --force; \
         chown -R ${USERNAME}:${USERNAME} /home/${USERNAME}/.pi; \
         echo "Installed anthropic-no-timeout extension dependencies"; \
     else \
@@ -160,7 +162,7 @@ RUN if [ "${INSTALL_PI}" = "true" ]; then \
         su - ${USERNAME} -c "git clone '${PI_SEARXNG_REPO}' ~/.pi/agent/extensions/pi-searxng \
             && git -C ~/.pi/agent/extensions/pi-searxng checkout '${PI_SEARXNG_REF}' \
             && rm -rf ~/.pi/agent/extensions/pi-searxng/.git \
-            && cd ~/.pi/agent/extensions/pi-searxng && npm install && npm run build"; \
+            && cd ~/.pi/agent/extensions/pi-searxng && npm install && npm run build && npm prune --omit=dev --omit=peer && npm cache clean --force"; \
         test -f /home/${USERNAME}/.pi/agent/extensions/pi-searxng/dist/index.js \
           || (echo "pi-searxng build missing dist/index.js (repo=${PI_SEARXNG_REPO} ref=${PI_SEARXNG_REF})" >&2 && exit 1); \
     else \

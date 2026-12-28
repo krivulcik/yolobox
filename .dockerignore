@@ -1,0 +1,8 @@
+# The image copies only home/yolo/ and entrypoint.sh; keep the rest out of the build context,
+# and above all local settings files, which may hold keys.
+.git
+.github/
+.claude/
+.env
+.env.*
+helperrepos/
