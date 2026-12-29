@@ -436,6 +436,7 @@ token). Leave `CLAUDE_LOCAL_LLM` unset/`false` to keep Claude Code on the hosted
 
 - **Smaller image, same box (3.02 GB → 2.47 GB).** The pi install and the two extension installs clean npm's download cache in the same build step; after its build, pi-searxng keeps only its runtime dependencies, dropping TypeScript and a second copy of pi it pulled in as a peer dependency. Nothing the box does changes.
 - **Smaller build context.** A `.dockerignore` keeps the git history and local `.env` files out of what is sent to the image build. The image itself is unchanged.
+- **Local files under `home/yolo/` stay out of the image.** Files git ignores there (`.claude/`, `.claude.json`, `.gitconfig`, `.config`, extension `node_modules/`) were still copied into the image if present, and they can hold logins. The build now leaves them out.
 
 ### 2026-10-29
 

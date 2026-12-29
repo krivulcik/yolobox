@@ -6,3 +6,9 @@
 .env
 .env.*
 helperrepos/
+# What .gitignore hides under home/yolo/ is local, and COPY home/yolo/ would ship it.
+home/yolo/.gitconfig
+home/yolo/.config
+home/yolo/.claude
+home/yolo/.claude.json
+home/yolo/.pi/agent/extensions/*/node_modules
